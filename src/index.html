@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeFall - Typing Game</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'JetBrains Mono', 'Segoe UI', system-ui, sans-serif; }
+  </style>
+  <meta property="og:title" content="TypeFall" />
+  <meta property="og:description" content="Type falling words to destroy them before they reach the ground!" />
+</head>
+<body>
+  <div id="game-container">
+    <div id="game-header">
+      <h1>⬇️ TypeFall</h1>
+      <div id="stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value score-value" id="score">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Level</span>
+          <span class="stat-value level-value" id="level">Lv.1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Lives</span>
+          <span class="stat-value lives-value" id="lives">❤️❤️❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="play-area">
+      <div id="fall-zone">
+        <div id="ground-line"></div>
+      </div>
+      <div id="combo-display"></div>
+
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <h2>⬇️ TypeFall</h2>
+        <p>Words are falling! Type them before they hit the ground.</p>
+        <p style="font-size: 0.9rem; color: #666; margin-top: 8px;">
+          Longer words = more points. Build combos for bonus!
+        </p>
+        <button id="btn-start" class="btn btn-primary">Start Game</button>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <h2>💥 Game Over</h2>
+        <div class="final-score" id="final-score">0</div>
+        <p>words: <span id="final-words">0 typed, 0 missed</span></p>
+        <p>best combo: <span id="final-combo">0x</span></p>
+        <button id="btn-restart" class="btn btn-primary">Play Again</button>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="overlay hidden">
+        <h2>⏸️ Paused</h2>
+        <p>Press <strong>P</strong> to resume</p>
+        <button id="btn-resume" class="btn btn-primary">Resume</button>
+      </div>
+    </div>
+
+    <div id="input-area">
+      <input
+        type="text"
+        id="word-input"
+        placeholder="Type here..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+      <div id="hint-text">Type the falling words to destroy them!</div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.ts"></script>
+</body>
+</html>
